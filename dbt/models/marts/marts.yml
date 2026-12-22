@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_aeroportos
+    description: Aeroportos brasileiros, com nome conhecido e diferença de fuso para Brasília.
+    columns:
+      - name: icao
+        data_tests: [unique, not_null]
+      - name: rotulo
+        data_tests: [not_null]
+      - name: uf
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO]
+
+  - name: fct_voos
+    description: Voos domésticos regulares de passageiros, um por linha.
+    columns:
+      - name: voo_id
+        data_tests: [unique, not_null]
+      - name: companhia
+        data_tests: [not_null]
+      - name: destino
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_aeroportos'), field: icao}
+      - name: mes
+        description: Mês do arquivo da ANAC em que o voo foi publicado.
+        data_tests: [not_null]
+      - name: atraso_min
+        description: Minutos entre a chegada prevista e a real. Nulo se cancelado ou suspeito.
+      - name: atrasou
+        description: Chegou 15 minutos ou mais depois do previsto.
+
+  - name: agg_rotas
+    description: Voos e atrasos por rota, companhia e faixa de horário. Alimenta a busca do site.
+  - name: agg_horarios
+    description: Atrasos por dia da semana e hora local da partida.
+  - name: agg_companhias
+    description: Pontualidade por companhia, no total e contra concorrentes na mesma rota e faixa.
+  - name: agg_manha_noite
+    description: Taxa de atraso de manhã e à noite em cada rota.
+  - name: agg_meses
+    description: Atrasos e cancelamentos por mês.

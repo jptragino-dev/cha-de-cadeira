@@ -1,0 +1,25 @@
+name: vai_atrasar
+version: "1.0.0"
+profile: vai_atrasar
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+vars:
+  arquivos_vra: "dados/bruto/VRA_*.csv"
+  minutos_atraso: 15      # padrão internacional de pontualidade
+  minimo_voos: 30         # abaixo disso a porcentagem oscila demais
+  minimo_voos_companhia: 10000
+  minimo_voos_comparaveis: 1000
+
+models:
+  vai_atrasar:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  vai_atrasar:
+    aeroportos_conhecidos:
+      +column_types: {icao: varchar, iata: varchar, rotulo: varchar}

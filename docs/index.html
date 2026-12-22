@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vai atrasar? | Pontualidade dos voos no Brasil</title>
+<meta name="description" content="Escolha uma rota e veja com que frequência os voos atrasam por companhia e horário, com dados oficiais da ANAC.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f7b900'/><path d='M8 23 23 8M11 8h12v12' stroke='%23141414' stroke-width='4' fill='none'/></svg>">
+<style>
+:root {
+  color-scheme: light dark;
+  --placa: #141414; --amarelo: #f7b900;
+  --fundo: #f9f9f9; --caixa: #fff; --texto: #191919; --suave: #5f5f5f; --linha: #e7e7e7;
+  --serie: #257de0; --neutro: #c2c2c2;
+  --n0: #cce3fd; --n1: #9dc8f7; --n2: #6aabf1; --n3: #338ced; --n4: #1b64be; --n5: #0e3d7e;
+  --claro-ate: #191919; --escuro-de: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --placa: #000; --fundo: #0b0b0b; --caixa: #191919; --texto: #efefef; --suave: #a6a6a6; --linha: #303030;
+    --serie: #338ced; --neutro: #6b6b6b;
+    --n0: #0e3d7e; --n1: #1757ac; --n2: #2370cd; --n3: #519ced; --n4: #84b9f3; --n5: #cce3fd;
+    --claro-ate: #fff; --escuro-de: #191919;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 1rem/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.largura { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--serie); outline-offset: 2px; }
+
+.placa { background: var(--placa); color: #fff; padding: 2.5rem 0 2.75rem; }
+.placa :focus-visible { outline-color: #fff; }
+h1 { display: flex; align-items: center; gap: .9rem; margin: 0; font-size: clamp(2.4rem, 8vw, 4.25rem); line-height: 1; letter-spacing: -.035em; }
+h1 svg { flex: none; width: .95em; height: .95em; }
+.placa p { max-width: 36rem; margin: 1rem 0 2rem; color: #cfcfcf; }
+form { display: grid; grid-template-columns: 1fr auto 1fr; gap: .75rem; align-items: end; }
+label { display: block; margin-bottom: .35rem; color: var(--amarelo); font-weight: 700; }
+select, button { width: 100%; height: 3.25rem; border: 0; border-radius: 4px; font: inherit; }
+select { padding: 0 .8rem; background: #fff; color: #141414; font-weight: 700; color-scheme: light; }
+button { width: 3.25rem; background: var(--amarelo); color: #141414; font-size: 1.4rem; cursor: pointer; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+
+main section { padding: 2.75rem 0 0; }
+h2 { max-width: 40rem; margin: 0 0 .5rem; font-size: clamp(1.35rem, 3.4vw, 1.8rem); line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+.explica { max-width: 42rem; margin: 0 0 1.25rem; color: var(--suave); }
+.caixa { padding: 1.25rem; background: var(--caixa); border: 1px solid var(--linha); border-radius: 6px; }
+.rola { position: relative; overflow-x: auto; }
+table { width: 100%; border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; }
+th { padding: .3rem .4rem; color: var(--suave); font-size: .875rem; font-weight: 400; text-align: center; }
+th[scope=row] { color: var(--texto); font-weight: 700; text-align: left; white-space: nowrap; }
+#rota td { min-width: 5.5rem; padding: .7rem .4rem; border-radius: 4px; text-align: center; }
+#rota td b { display: block; font-size: 1.35rem; line-height: 1.15; }
+#rota td small { font-size: .8rem; }
+.vazia { color: var(--suave); background: var(--fundo); }
+#calor { min-width: 46rem; table-layout: fixed; }
+#calor th { padding: 0; font-size: .8rem; }
+#calor th[scope=row], #calor tr > :first-child { width: 4.5rem; }
+#calor td { height: 1.9rem; padding: 0; border-radius: 2px; }
+#calor td:hover { box-shadow: 0 0 0 2px var(--texto); }
+.f0 { background: var(--n0); color: var(--claro-ate); } .f1 { background: var(--n1); color: var(--claro-ate); }
+.f2 { background: var(--n2); color: var(--claro-ate); } .f3 { background: var(--n3); color: #0b0b0b; }
+.f4 { background: var(--n4); color: var(--escuro-de); } .f5 { background: var(--n5); color: var(--escuro-de); }
+.legenda { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 1rem 0 0; padding: 0; list-style: none; color: var(--suave); font-size: .875rem; }
+.legenda i { display: inline-block; width: .85rem; height: .85rem; margin-right: .4rem; border-radius: 2px; vertical-align: -.1em; }
+.barras { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; align-items: center; }
+.barras h3 { grid-column: 1 / -1; margin: 1rem 0 0; font-size: 1rem; }
+.barras h3:first-child { margin-top: 0; }
+.barras span { color: var(--suave); font-size: .9rem; }
+.trilho { display: flex; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
+.barra { height: 1rem; border-radius: 0 4px 4px 0; background: var(--serie); }
+.barra.neutra { background: var(--neutro); }
+#meses { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; align-items: end; min-width: 34rem; margin: 0; padding: 0; list-style: none; text-align: center; font-size: .85rem; font-variant-numeric: tabular-nums; }
+#meses .barra { width: 60%; margin: .2rem auto .4rem; border-radius: 4px 4px 0 0; }
+#meses span { color: var(--suave); }
+#dica { position: fixed; z-index: 2; padding: .5rem .7rem; border-radius: 4px; background: #141414; color: #fff; font-size: .875rem; pointer-events: none; box-shadow: 0 0 0 1px #474747; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.metodo { max-width: 42rem; padding-left: 1.2rem; }
+.metodo li { margin-bottom: .5rem; }
+footer { margin-top: 3rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--linha); color: var(--suave); font-size: .9rem; }
+@media (max-width: 40rem) {
+  form { grid-template-columns: 1fr; }
+  button { width: 100%; }
+  .caixa { padding: .6rem; }
+  #rota th { padding: .3rem .1rem; font-size: .75rem; }
+  #rota th[scope=row] { font-size: .85rem; white-space: normal; }
+  #rota td { min-width: 0; padding: .6rem .1rem; font-size: .8rem; }
+  #rota td b { font-size: 1.15rem; }
+  #rota td small { font-size: .7rem; }
+}
+</style>
+</head>
+<body>
+<header class="placa">
+  <div class="largura">
+    <h1>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#f7b900"/><path d="M8 24 23 9M11 8.5h12.5V21" stroke="#141414" stroke-width="4" fill="none"/></svg>
+      Vai atrasar?
+    </h1>
+    <p id="intro">Escolha uma rota e veja com que frequência os voos atrasam, por companhia e horário de partida.</p>
+    <form id="busca">
+      <div><label for="origem">Saindo de</label><select id="origem"></select></div>
+      <button type="button" id="inverter" aria-label="Inverter origem e destino">⇄</button>
+      <div><label for="destino">Indo para</label><select id="destino"></select></div>
+    </form>
+  </div>
+</header>
+
+<main class="largura">
+  <section aria-live="polite">
+    <h2 id="frase">Carregando os voos…</h2>
+    <p class="explica" id="detalhe"></p>
+    <div class="caixa rola"><table id="rota"></table></div>
+    <ul class="legenda" id="escala"></ul>
+  </section>
+
+  <section>
+    <h2 id="t-horario"></h2>
+    <p class="explica" id="p-horario"></p>
+    <div class="caixa rola"><table id="calor"></table></div>
+  </section>
+
+  <section>
+    <h2 id="t-companhia"></h2>
+    <p class="explica">Cada companhia voa rotas e horários diferentes, e comparar o total seria injusto. Aqui cada uma é comparada só com as concorrentes na mesma rota e na mesma faixa de horário.</p>
+    <div class="caixa barras" id="companhias"></div>
+  </section>
+
+  <section>
+    <h2 id="t-mes"></h2>
+    <p class="explica">Voos que chegaram com 15 minutos ou mais de atraso, por mês.</p>
+    <div class="caixa rola"><ol id="meses"></ol></div>
+  </section>
+
+  <section>
+    <h2>Como os números foram calculados</h2>
+    <ul class="metodo">
+      <li>Atraso é chegar 15 minutos ou mais depois do previsto. Voos cancelados ficam fora dessa conta.</li>
+      <li>Entram só voos domésticos regulares de passageiros.</li>
+      <li>Os horários de partida estão na hora local do aeroporto de origem.</li>
+      <li>Com menos de 30 voos, a porcentagem não aparece, porque oscila demais.</li>
+      <li>Os números mostram o que já aconteceu. Eles não preveem um voo específico nem explicam a causa do atraso.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="largura">
+  Dados: <a href="https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/historico-de-voos">ANAC, Voo Regular Ativo</a>.
+  Feito por <a href="https://github.com/jptragino-dev">João Pedro Tragino</a>. <a href="https://github.com/jptragino-dev/vai-atrasar">Código no GitHub</a>.
+</div></footer>
+<div id="dica" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const MINIMO = 30;
+const FAIXAS = ["Madrugada", "Manhã", "Tarde", "Noite"];
+const HORAS = ["0h às 5h", "6h às 11h", "12h às 17h", "18h às 23h"];
+const QUANDO = ["de madrugada", "de manhã", "à tarde", "à noite"];
+const DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const CORTES = [10, 15, 20, 25, 30];
+
+const inteiro = n => n.toLocaleString("pt-BR");
+const pct = (t, casas = 0) => (100 * t).toLocaleString("pt-BR", {minimumFractionDigits: casas, maximumFractionDigits: casas}) + "%";
+const tom = t => "f" + CORTES.filter(c => 100 * t >= c).length;
+const mesAno = m => `${MESES[m.slice(5) - 1]}/${m.slice(0, 4)}`;
+function el(tag, props = {}, ...filhos) {
+  const no = Object.assign(document.createElement(tag), props);
+  no.append(...filhos);
+  return no;
+}
+const cab = (texto, escopo) => el("th", {scope: escopo}, texto);
+
+let dados;
+const nome = icao => dados.aeroportos[icao][0];
+const destinosDe = origem => Object.keys(dados.rotas).filter(r => r.startsWith(origem + "-")).map(r => r.slice(5));
+
+function preencher(select, codigos, escolhido) {
+  const ordem = [...codigos].sort((a, b) => nome(a).localeCompare(nome(b), "pt-BR"));
+  select.replaceChildren(...ordem.map(c => {
+    const [cidade, uf, sigla] = dados.aeroportos[c];
+    return el("option", {value: c}, `${cidade}, ${uf} · ${sigla}`);
+  }));
+  select.value = ordem.includes(escolhido) ? escolhido : ordem[0];
+}
+
+function mostrarRota() {
+  const origem = $("origem").value, destino = $("destino").value;
+  const rota = dados.rotas[`${origem}-${destino}`];
+  $("inverter").disabled = !dados.rotas[`${destino}-${origem}`];
+  history.replaceState(null, "", `#${origem}-${destino}`);
+
+  const totais = Object.values(rota).flat().reduce((s, f) => s.map((v, i) => v + f[i]), [0, 0, 0, 0]);
+  const opcoes = [];
+  const companhias = Object.entries(rota).sort((a, b) => b[1].reduce((s, f) => s + f[0], 0) - a[1].reduce((s, f) => s + f[0], 0));
+  const linhas = companhias.map(([sigla, faixas]) => el("tr", {}, cab(dados.nomes[sigla] ?? sigla, "row"),
+    ...faixas.map(([voos, medidos, atrasados], i) => {
+      if (!voos) return el("td", {className: "vazia"}, "sem voos");
+      if (medidos < MINIMO) return el("td", {className: "vazia"}, el("small", {}, "poucos voos"));
+      const taxa = atrasados / medidos;
+      opcoes.push({taxa, texto: `${dados.nomes[sigla] ?? sigla} ${QUANDO[i]}`});
+      return el("td", {className: tom(taxa)}, el("b", {}, pct(taxa)), el("small", {}, `${inteiro(medidos)} voos`));
+    })));
+  $("rota").replaceChildren(
+    el("caption", {className: "so-leitor"}, "Porcentagem de voos atrasados por companhia e faixa de horário"),
+    el("thead", {}, el("tr", {}, el("td"), ...FAIXAS.map((f, i) => { const th = cab(f, "col"); th.append(el("br"), HORAS[i]); return th; }))),
+    el("tbody", {}, ...linhas));
+
+  opcoes.sort((a, b) => a.taxa - b.taxa);
+  const melhor = opcoes[0], pior = opcoes.at(-1);
+  $("frase").textContent = !melhor ? "Esta rota teve poucos voos para calcular uma porcentagem confiável."
+    : opcoes.length === 1 ? `${melhor.texto}: ${pct(melhor.taxa)} dos voos atrasaram.`
+    : `Menos atraso: ${melhor.texto}, ${pct(melhor.taxa)}. Mais atraso: ${pior.texto}, ${pct(pior.taxa)}.`;
+  $("detalhe").textContent = `De ${nome(origem)} para ${nome(destino)}: ${inteiro(totais[0])} voos previstos`
+    + (totais[1] >= MINIMO ? `, ${pct(totais[2] / totais[1])} atrasados` : "")
+    + ` e ${inteiro(totais[3])} ${totais[3] === 1 ? "cancelado" : "cancelados"}.`;
+}
+
+function mostrarHorarios() {
+  const somaPor = i => dados.horarios.reduce((s, h) => { (s[h[i]] ??= [0, 0]); s[h[i]][0] += h[2]; s[h[i]][1] += h[3]; return s; }, {});
+  const porHora = Object.entries(somaPor(1)).map(([h, [m, a]]) => [h, a / m]).sort((a, b) => a[1] - b[1]);
+  const mn = dados.manha_noite;
+  $("t-horario").textContent = `Voar às ${porHora[0][0]}h atrasa ${pct(porHora[0][1])} das vezes. Às ${porHora.at(-1)[0]}h, ${pct(porHora.at(-1)[1])}.`;
+  $("p-horario").textContent = `Não é só efeito das rotas: em ${inteiro(mn.noite_pior)} das ${inteiro(mn.rotas)} rotas com voos suficientes de manhã e à noite, a noite atrasa mais.`;
+  const mapa = Object.fromEntries(dados.horarios.map(h => [`${h[0]}-${h[1]}`, h]));
+  const horas = [...Array(24).keys()];
+  $("calor").replaceChildren(
+    el("caption", {className: "so-leitor"}, "Porcentagem de voos atrasados por dia da semana e hora local de partida"),
+    el("thead", {}, el("tr", {}, el("td"), ...horas.map(h => cab(h + "h", "col")))),
+    el("tbody", {}, ...DIAS.map((dia, d) => el("tr", {}, cab(dia, "row"), ...horas.map(h => {
+      const [, , medidos, atrasados] = mapa[`${d + 1}-${h}`] ?? [0, 0, 0, 0];
+      if (medidos < MINIMO) return el("td", {className: "vazia"}, el("span", {className: "so-leitor"}, "poucos voos"));
+      const td = el("td", {className: tom(atrasados / medidos)}, el("span", {className: "so-leitor"}, pct(atrasados / medidos)));
+      td.dataset.dica = `${dia}, ${h}h: ${pct(atrasados / medidos)} de ${inteiro(medidos)} voos atrasaram`;
+      return td;
+    })))));
+}
+
+function mostrarCompanhias() {
+  const lista = dados.companhias.filter(c => c.diferenca_justa !== null);
+  const pontos = c => Math.abs(100 * c.diferenca_justa).toLocaleString("pt-BR", {maximumFractionDigits: 1});
+  const maior = Math.max(...lista.flatMap(c => [c.taxa_propria, c.taxa_concorrentes]));
+  const barra = (rotulo, taxa, classe) => [el("span", {}, rotulo), el("div", {className: "trilho"},
+    Object.assign(el("div", {className: "barra " + classe}), {style: `width:${85 * taxa / maior}%`}), pct(taxa, 1))];
+  $("t-companhia").textContent = `Na mesma rota e faixa de horário, a ${lista[0].nome} é a que menos atrasa.`;
+  $("companhias").replaceChildren(...lista.flatMap(c => [
+    el("h3", {}, `${c.nome}: ${pontos(c)} ${pontos(c) === "1" ? "ponto" : "pontos"} ${c.diferenca_justa < 0 ? "abaixo" : "acima"} das concorrentes`),
+    ...barra(c.nome, c.taxa_propria, ""), ...barra("Concorrentes", c.taxa_concorrentes, "neutra")]));
+}
+
+function mostrarMeses() {
+  const maior = Math.max(...dados.meses.map(m => m[2]));
+  const pior = dados.meses.find(m => m[2] === maior);
+  $("t-mes").textContent = `${mesAno(pior[0])} foi o pior mês: ${pct(maior)} dos voos atrasaram.`.replace(/^./, l => l.toUpperCase());
+  $("meses").replaceChildren(...dados.meses.map(([mes, , taxa]) => el("li", {}, pct(taxa),
+    Object.assign(el("div", {className: "barra"}), {style: `height:${9 * taxa / maior}rem`}), el("span", {}, mesAno(mes).replace("/20", "/")))));
+}
+
+function ligarDica() {
+  const dica = $("dica");
+  $("calor").addEventListener("pointermove", e => {
+    const texto = e.target.closest("td")?.dataset.dica;
+    dica.hidden = !texto;
+    if (!texto) return;
+    dica.textContent = texto;
+    dica.style.left = Math.min(e.clientX + 14, innerWidth - dica.offsetWidth - 8) + "px";
+    dica.style.top = e.clientY + 18 + "px";
+  });
+  $("calor").addEventListener("pointerleave", () => { dica.hidden = true; });
+}
+
+async function iniciar() {
+  const resposta = await fetch("dados.json");
+  if (!resposta.ok) throw new Error(resposta.status);
+  dados = await resposta.json();
+  const r = dados.resumo;
+  $("intro").textContent = `De ${inteiro(r.voos)} voos domésticos entre ${mesAno(r.inicio)} e ${mesAno(r.fim)}, ${pct(r.taxa_atraso)} dos que voaram chegaram com 15 minutos ou mais de atraso. Escolha uma rota para ver a sua.`;
+  $("escala").replaceChildren(...["menos de 10%", "10 a 15%", "15 a 20%", "20 a 25%", "25 a 30%", "30% ou mais"]
+    .map((texto, i) => el("li", {}, el("i", {className: "f" + i}), texto)));
+
+  const origens = new Set(Object.keys(dados.rotas).map(x => x.slice(0, 4)));
+  const abrirDoLink = () => {
+    const pedida = location.hash.slice(1);
+    const [origem, destino] = (dados.rotas[pedida] ? pedida : "SBSP-SBRJ").split("-");
+    preencher($("origem"), origens, origem);
+    preencher($("destino"), destinosDe(origem), destino);
+    mostrarRota();
+  };
+  addEventListener("hashchange", abrirDoLink);
+  $("origem").addEventListener("change", () => { preencher($("destino"), destinosDe($("origem").value), $("destino").value); mostrarRota(); });
+  $("destino").addEventListener("change", mostrarRota);
+  $("inverter").addEventListener("click", () => {
+    const [o, d] = [$("origem").value, $("destino").value];
+    $("origem").value = d;
+    preencher($("destino"), destinosDe(d), o);
+    mostrarRota();
+  });
+  $("busca").addEventListener("submit", e => e.preventDefault());
+  abrirDoLink(); mostrarHorarios(); mostrarCompanhias(); mostrarMeses(); ligarDica();
+}
+iniciar().catch(() => { $("frase").textContent = "Não foi possível carregar os dados. Recarregue a página para tentar de novo."; });
+</script>
+</body>
+</html>

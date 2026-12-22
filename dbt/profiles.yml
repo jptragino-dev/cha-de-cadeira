@@ -1,0 +1,7 @@
+vai_atrasar:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('VAI_ATRASAR_DB', 'dados/voos.duckdb') }}"
+      threads: 4
