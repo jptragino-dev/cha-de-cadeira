@@ -6,7 +6,7 @@ from pathlib import Path
 
 import duckdb
 
-BANCO = os.environ.get("VAI_ATRASAR_DB", "dados/voos.duckdb")
+BANCO = os.environ.get("CHA_DE_CADEIRA_DB", "dados/voos.duckdb")
 SAIDA = Path("docs/dados.json")
 FAIXAS = ["madrugada", "manha", "tarde", "noite"]
 NOMES = {"TAM": "LATAM", "AZU": "Azul", "GLO": "GOL", "ACN": "Azul Conecta", "ABJ": "Abaeté", "CQB": "Apuí Táxi Aéreo"}

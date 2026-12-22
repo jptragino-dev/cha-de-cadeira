@@ -1,7 +1,7 @@
-vai_atrasar:
+cha_de_cadeira:
   target: local
   outputs:
     local:
       type: duckdb
-      path: "{{ env_var('VAI_ATRASAR_DB', 'dados/voos.duckdb') }}"
+      path: "{{ env_var('CHA_DE_CADEIRA_DB', 'dados/voos.duckdb') }}"
       threads: 4

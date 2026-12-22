@@ -1,6 +1,6 @@
-name: vai_atrasar
+name: cha_de_cadeira
 version: "1.0.0"
-profile: vai_atrasar
+profile: cha_de_cadeira
 model-paths: ["models"]
 seed-paths: ["seeds"]
 test-paths: ["tests"]
@@ -13,13 +13,13 @@ vars:
   minimo_voos_comparaveis: 1000
 
 models:
-  vai_atrasar:
+  cha_de_cadeira:
     staging:
       +materialized: view
     marts:
       +materialized: table
 
 seeds:
-  vai_atrasar:
+  cha_de_cadeira:
     aeroportos_conhecidos:
       +column_types: {icao: varchar, iata: varchar, rotulo: varchar}

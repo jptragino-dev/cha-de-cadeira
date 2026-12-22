@@ -68,7 +68,7 @@ def con(tmp_path_factory):
         "minimo_voos": 5, "minimo_voos_companhia": 5, "minimo_voos_comparaveis": 5,
     }
     with pytest.MonkeyPatch.context() as ambiente:
-        ambiente.setenv("VAI_ATRASAR_DB", banco.as_posix())
+        ambiente.setenv("CHA_DE_CADEIRA_DB", banco.as_posix())
         resultado = dbtRunner().invoke([
             "build", "--exclude-resource-type", "test", "--project-dir", "dbt", "--profiles-dir", "dbt",
             "--target-path", str(pasta / "target"), "--vars", str(variaveis),

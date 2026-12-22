@@ -1,13 +1,13 @@
-# ✈️ Vai atrasar?
+# 🪑 Chá de Cadeira
 
-[![CI](https://github.com/jptragino-dev/vai-atrasar/actions/workflows/ci.yml/badge.svg)](https://github.com/jptragino-dev/vai-atrasar/actions/workflows/ci.yml)
+[![CI](https://github.com/jptragino-dev/cha-de-cadeira/actions/workflows/ci.yml/badge.svg)](https://github.com/jptragino-dev/cha-de-cadeira/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![dbt](https://img.shields.io/badge/dbt-DuckDB-orange)
 
-**Qual companhia e horário escolher para não atrasar?** Este projeto responde com os registros
+**Qual companhia e horário escolher para não ficar esperando no aeroporto?** Este projeto responde com os registros
 oficiais de 789 mil voos domésticos, modelados com dbt e DuckDB.
 
-🌐 **[Abrir o site](https://jptragino-dev.github.io/vai-atrasar/)**
+🌐 **[Abrir o site](https://jptragino-dev.github.io/cha-de-cadeira/)**
 
 ![Site mostrando a rota Congonhas–Santos Dumont, com a porcentagem de atrasos por companhia e horário](docs/site.jpg)
 

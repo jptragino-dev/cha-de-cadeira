@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vai atrasar? | Pontualidade dos voos no Brasil</title>
+<title>Chá de Cadeira | Pontualidade dos voos no Brasil</title>
 <meta name="description" content="Escolha uma rota e veja com que frequência os voos atrasam por companhia e horário, com dados oficiais da ANAC.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f7b900'/><path d='M8 23 23 8M11 8h12v12' stroke='%23141414' stroke-width='4' fill='none'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f7b900'/><path d='M10 5v22M10 17h12v10' stroke='%23141414' stroke-width='4' fill='none'/></svg>">
 <style>
 :root {
   color-scheme: light dark;
@@ -94,10 +94,10 @@ footer { margin-top: 3rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(-
 <header class="placa">
   <div class="largura">
     <h1>
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#f7b900"/><path d="M8 24 23 9M11 8.5h12.5V21" stroke="#141414" stroke-width="4" fill="none"/></svg>
-      Vai atrasar?
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#f7b900"/><path d="M10 5v22M10 17h12v10" stroke="#141414" stroke-width="4" fill="none"/></svg>
+      Chá de Cadeira
     </h1>
-    <p id="intro">Escolha uma rota e veja com que frequência os voos atrasam, por companhia e horário de partida.</p>
+    <p id="intro">Descubra quais voos mais fazem você esperar, por rota, companhia e horário.</p>
     <form id="busca">
       <div><label for="origem">Saindo de</label><select id="origem"></select></div>
       <button type="button" id="inverter" aria-label="Inverter origem e destino">⇄</button>
@@ -146,7 +146,7 @@ footer { margin-top: 3rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(-
 
 <footer><div class="largura">
   Dados: <a href="https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/historico-de-voos">ANAC, Voo Regular Ativo</a>.
-  Feito por <a href="https://github.com/jptragino-dev">João Pedro Tragino</a>. <a href="https://github.com/jptragino-dev/vai-atrasar">Código no GitHub</a>.
+  Feito por <a href="https://github.com/jptragino-dev">João Pedro Tragino</a>. <a href="https://github.com/jptragino-dev/cha-de-cadeira">Código no GitHub</a>.
 </div></footer>
 <div id="dica" hidden></div>
 
@@ -274,7 +274,7 @@ async function iniciar() {
   if (!resposta.ok) throw new Error(resposta.status);
   dados = await resposta.json();
   const r = dados.resumo;
-  $("intro").textContent = `De ${inteiro(r.voos)} voos domésticos entre ${mesAno(r.inicio)} e ${mesAno(r.fim)}, ${pct(r.taxa_atraso)} dos que voaram chegaram com 15 minutos ou mais de atraso. Escolha uma rota para ver a sua.`;
+  $("intro").textContent = `Descubra quais voos mais fazem você esperar. De ${inteiro(r.voos)} voos domésticos entre ${mesAno(r.inicio)} e ${mesAno(r.fim)}, ${pct(r.taxa_atraso)} dos que voaram chegaram com 15 minutos ou mais de atraso.`;
   $("escala").replaceChildren(...["menos de 10%", "10 a 15%", "15 a 20%", "20 a 25%", "25 a 30%", "30% ou mais"]
     .map((texto, i) => el("li", {}, el("i", {className: "f" + i}), texto)));
 
